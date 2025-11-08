@@ -1,0 +1,7 @@
+body { font-family: system-ui, Arial; margin:0; }
+.container{ max-width:900px; margin:24px auto; padding:12px; }
+input { padding:8px; width:100%; box-sizing:border-box; }
+button { padding:8px 12px; }
+.suggestions { border:1px solid #ddd; max-height:220px; overflow:auto; background:#fff;}
+.suggestions li { padding:8px; cursor:pointer; }
+.card { border:1px solid #eee; padding:10px; margin:8px 0; border-radius:6px; }

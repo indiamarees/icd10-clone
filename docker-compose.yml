@@ -1,0 +1,40 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:14
+    environment:
+      POSTGRES_DB: icd10
+      POSTGRES_USER: icduser
+      POSTGRES_PASSWORD: icdpass
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+
+  backend:
+    build: ./backend
+    depends_on:
+      - postgres
+      - ml
+    environment:
+      DATABASE_URL: postgres://icduser:icdpass@postgres:5432/icd10
+      ML_URL: http://ml:8000
+    ports:
+      - '4000:4000'
+
+  frontend:
+    build: ./frontend
+    ports:
+      - '5173:5173'
+    depends_on:
+      - backend
+
+  ml:
+    build: ./ml
+    ports:
+      - '8000:8000'
+    volumes:
+      - ./ml:/app
+
+volumes:
+  pgdata:
